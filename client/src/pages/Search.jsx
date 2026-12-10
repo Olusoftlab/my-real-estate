@@ -5,7 +5,8 @@ import ListingCard from "../Components/ListingCard";
 function Search() {
   const [listArr, setListArr]=useState([])
   const [loading,setLoading]=useState(false)
-  const [error,setError]=useState(false)     
+  const [error,setError]=useState(false)
+  const [showMore, setShowMore]=useState(false)     
   const [searchParams]=useSearchParams()
   const navigate=useNavigate()   
   const [sideBarData, setSideBarData]=useState({
@@ -112,7 +113,15 @@ function Search() {
                
                  const getList=await fetch(`/api/listing/get?${searchQuery}`)
                  const data=await getList.json()
-                 
+                  
+                 if (data.length > 8){
+
+                    setShowMore(true)
+                 }else{
+
+                      setShowMore(false)
+                 }  
+
                  if (data.success === false){
                       setError(true)              
                       setLoading(false)
@@ -120,7 +129,7 @@ function Search() {
                  }
  
 
-               console.log(data)  
+      
                setListArr(data)
                setLoading(false)
      
@@ -137,6 +146,27 @@ function Search() {
 
       }, [searchParams])
 
+
+    const onClickShowMore=async ()=>{
+
+           const numberOfListings=listArr.length
+           const startIndex=numberOfListings
+           searchParams.set("startIndex", startIndex)
+           const searchQuery=searchParams.toString()
+           const newListing=await fetch(`/api/listing/get?${searchQuery}`)
+          
+           const data=await newListing.json()
+
+           if (data.length < 8){
+
+               setShowMore(false)
+           }
+
+            setListArr([...listArr, ...data])
+         
+            
+
+    }
 
 
      
@@ -221,15 +251,24 @@ function Search() {
                        <div className= "flex gap-4 flex-wrap"    >
 
                            {
-                              !loading && listArr && listArr.map((listing)=>(
+                              !loading && listArr.length > 0 && listArr.map((listing)=>(
                                    
                                    <ListingCard  key={listing._id}  listing={listing}  />
 
                               ))
-                           }   
-                        
+                           }
+    
                        </div>
 
+                       {
+                         !loading && showMore &&
+                                
+                                <button onClick={()=> onClickShowMore()}   className="text-green-700 w-full p-4 text-center cursor-pointer hover:underline"  >
+                                    Show more
+                                </button>
+                    
+                       }    
+               
                   </div>
 
              </div>
