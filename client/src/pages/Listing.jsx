@@ -97,7 +97,7 @@ function Listing() {
                     </Swiper>
                  </>
              }
-        <div  className='mx-auto p-2 sm:max-w-4xl mx-40'>
+        <div  className='mx-auto p-2 sm:mx-40 max-w-4xl'>
                                 
                      {listing && <h2  className="font-semibold mt-7 text-2xl p-3" >{listing.name}- $ {listing.regularPrice}/month</h2>}
 
@@ -111,7 +111,7 @@ function Listing() {
                     <div  className='flex px-2 gap-2 mt-7 '>
                             
                             {listing && <p className='text-center text-white bg-red-700 px-15 rounded-md  py-1'  >{listing.sale? "sale":"rent" }</p>}
-                            {listing?.offer && <p  className='text-center text-white bg-green-700 px-15 py-1 rounded-md'  >${+listing.regularPrice- (+listing.discountPrice)}</p>}
+                            {listing?.offer && <p  className='text-center text-white bg-green-700 px-15 py-1 rounded-md'  >${ (listing.discountPrice)} discount</p>}
 
                     </div>
                     

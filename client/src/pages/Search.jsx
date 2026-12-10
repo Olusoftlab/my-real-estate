@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import ListingCard from "../Components/ListingCard";
 
 function Search() {
-  const [listArr, setLitArr]=useState([])
+  const [listArr, setListArr]=useState([])
   const [loading,setLoading]=useState(false)
   const [error,setError]=useState(false)     
   const [searchParams]=useSearchParams()
@@ -210,9 +211,22 @@ function Search() {
                   <div className="flex-3 p-5" >
                       
                        <h1  className="font-semibold text-4xl text-slate-700 "  >Listing result....</h1>
+                       {
+                          !loading && listArr.length === 0 && <p className="text-2xl text-center text-slate-700">No listing found! </p>
+                       }
+                       {
+                           loading && <p  className="text-center text-slate-700 text-2xl ">Loading....</p>
+
+                       } 
                        <div className= "flex gap-4 flex-wrap"    >
 
-                            
+                           {
+                              !loading && listArr && listArr.map((listing)=>(
+                                   
+                                   <ListingCard  key={listing._id}  listing={listing}  />
+
+                              ))
+                           }   
                         
                        </div>
 
