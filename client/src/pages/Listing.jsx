@@ -16,7 +16,7 @@ function Listing() {
     const {id}=useParams()
     const [contact, setContact]=useState(false)
     const [listing,setListing]=useState(null)
-    const [loading,setLoading]=useState(true)
+    const [loading,setLoading]=useState(true) 
     const [error,setError]=useState(false)
 
    
