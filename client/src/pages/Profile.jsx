@@ -74,7 +74,7 @@ export default function Profile() {
          try{
            dispatch(updateUserStart()) 
          
-          const res= await fetch(`/api/user/update/`, 
+          const res= await fetch(`/api/user/update/${currentUser.rest._id}`, 
 
             {
 

@@ -22,8 +22,8 @@ export const updateUserController=async (req,res,next)=>{
         const assignAll=req.body.password || req.body.email || req.body.avatar || req.body.username
 
        if (assignAll){
-           
-           updates.password=bcrypt.hashSync(req.body.password, 10)
+           const newPass=bcrypt.hashSync(req.body.password, 10)
+           updates.password=newPass
            updates.email=req.body.email
            updates.username=req.body.username
            updates.avatar=req.body.avatar  
