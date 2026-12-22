@@ -166,7 +166,7 @@ export default function Profile() {
 
 
             dispatch(signOutUserSuccess(data));
-
+            navigate("/sign-in")
         } catch (error) {
             dispatch(signOutUserFailure(error.message))
         }
